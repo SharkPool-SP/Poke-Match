@@ -1,0 +1,38 @@
+.game-grid {
+  width: auto;
+  height: 80vh;
+  display: grid;
+  grid-template-columns: repeat(var(--column-count), max-content);
+  grid-template-rows: max-content;
+  margin-top: 25px;
+  grid-gap: 40px;
+  position: relative;
+  transform: scale(var(--column-scale));
+  transform-origin: top;
+}
+
+.card {
+  box-shadow: 0 0 0 5px #000;
+  border: solid 5px #fff;
+  background: linear-gradient(#ff0000, #ff0000 50%, #a30000 50%);
+  padding: 40px 15px;
+  width: 100px;
+  height: 125px;
+  cursor: pointer;
+  transition: all 200ms ease-in-out;
+  position: relative;
+  display: flex;
+  align-items: center;
+  user-select: none;
+}
+.card img {
+  width: stretch;
+  filter: drop-shadow(0 0 5px #fff);
+}
+.card[flipped] {
+  background: linear-gradient(#4848ff, #4848ff 50%, #0000ff 50%);
+  transform: scale(-1, 1);
+}
+.card:not([flipped]):hover {
+  transform: rotate(5deg);
+}
